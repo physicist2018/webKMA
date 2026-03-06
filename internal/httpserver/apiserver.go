@@ -43,6 +43,7 @@ func (s *APIServer) Start(addr string) error {
 
 	// Start server
 	return http.ListenAndServe(addr, r)
+	//return http.ListenAndServeTLS(addr, "cert/cert.pem", "cert/key.pem", r)
 }
 
 // setupRoutes настраивает все маршруты API

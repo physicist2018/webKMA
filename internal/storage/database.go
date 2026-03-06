@@ -6,8 +6,8 @@ import (
 	"log"
 	"time"
 
-	_ "github.com/mattn/go-sqlite3"
 	"github.com/physicist2018/webkma/internal/models"
+	_ "modernc.org/sqlite"
 )
 
 type Database struct {
@@ -15,7 +15,7 @@ type Database struct {
 }
 
 func NewDatabase(dbPath string) (*Database, error) {
-	db, err := sql.Open("sqlite3", dbPath)
+	db, err := sql.Open("sqlite", dbPath)
 	if err != nil {
 		return nil, fmt.Errorf("error opening database: %w", err)
 	}
@@ -23,6 +23,10 @@ func NewDatabase(dbPath string) (*Database, error) {
 	if err := db.Ping(); err != nil {
 		return nil, fmt.Errorf("error connecting to database: %w", err)
 	}
+
+	db.SetMaxOpenConns(1)
+	db.SetMaxIdleConns(1)
+	db.SetConnMaxLifetime(time.Hour)
 
 	if err := createTable(db); err != nil {
 		return nil, fmt.Errorf("error creating table: %w", err)
