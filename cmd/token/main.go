@@ -7,7 +7,7 @@ import (
 )
 
 func main() {
-	clientID := "9631cb48f7ee417c94926af324145138"
+	clientID := ""
 	authURL := yandexdisk.GetAuthorizationURL(clientID)
 
 	fmt.Println("Перейдите по ссылке для авторизации:")
